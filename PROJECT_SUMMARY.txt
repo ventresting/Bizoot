@@ -1,0 +1,219 @@
+PROJECT SUMMARY
+===============
+
+Project Name
+------------
+Recurring Payments / Subscription Control App
+
+Folder Structure
+----------------
+Subscription App/
+  App.tsx
+  app.json
+  babel.config.js
+  eslint.config.js
+  package.json
+  tsconfig.json
+  src/
+    components/
+    config/
+    context/
+    data/
+    lib/
+    navigation/
+    screens/
+    services/
+    theme/
+    types/
+    utils/
+    validation/
+  supabase/
+    recurring_payments.sql
+    2026_04_29_financial_control_upgrade.sql
+    2026_04_30_premium_product_upgrade.sql
+
+Tech Stack
+----------
+- Expo + React Native
+- TypeScript
+- React Navigation (native stack + bottom tabs)
+- Supabase (auth + database)
+- RevenueCat (subscriptions / trial handling)
+- Expo Notifications (local notifications)
+- AsyncStorage (local persistence / preview fallback)
+- ESLint + TypeScript type checking
+
+Main Features Implemented
+-------------------------
+- Email/password auth with Supabase session persistence
+- RevenueCat subscription architecture with trial / restore flow
+- Soft premium gating: free users can still access core tracking, premium features are selectively locked
+- Recurring payments CRUD backed by Supabase
+- Trial tracking fields and flows:
+  - is_trial
+  - trial_end_date
+  - trial_reminder_enabled
+  - converts_to_paid_amount
+  - trial_notes
+- Cancellation assistant fields and flows:
+  - cancellation_url
+  - cancellation_notes
+  - cancellation_difficulty
+  - cancellation_status
+  - cancelled_at
+- Price history logging via dedicated price_history table
+- User financial settings persisted through user_settings and notification_preferences
+- Safe-to-spend dashboard calculations
+- Subscription Health Score (0-100)
+- Money Insights engine
+- Calendar tab with grouped upcoming payments and trial visibility
+- Weekly Report screen
+- Quick add presets with duplicate detection
+- Smart notifications:
+  - payment reminders
+  - trial ending reminders
+  - weekly summary notifications
+  - still-using-this alerts
+  - premium insight nudges
+- Light and dark theme support
+
+Key Screens And Flows
+---------------------
+1. Splash
+   - Entry screen with product positioning
+   - Routes into onboarding or auth based on local onboarding completion state
+
+2. Onboarding
+   - Captures monthly income, country, currency, expected subscriptions, and financial goal
+   - Shows estimated monthly recurring spend result before auth
+   - Saves onboarding data into settings layer
+
+3. Auth
+   - Sign up / log in with Supabase
+   - Placeholder Apple / Google architecture
+
+4. Dashboard
+   - Monthly and yearly totals
+   - Safe-to-spend
+   - Health score
+   - Money insights
+   - Potential savings
+   - Trial watch
+   - Weekly report card
+   - Payment list and FAB add flow
+
+5. Add Payment
+   - Quick add presets
+   - Duplicate warning
+   - Trial fields
+   - Cancellation assistant fields
+   - Reminder setup
+
+6. Payment Detail / Edit
+   - Full edit flow
+   - Status changes
+   - Mark as cancelled
+   - Cancellation assistant section
+   - Premium price history display
+   - Delete confirmation
+
+7. Calendar
+   - Premium-gated
+   - Groups upcoming payments by month and week
+   - Shows due-this-week and due-this-month totals
+   - Highlights trial expiries in item text
+
+8. Weekly Report
+   - Premium-gated
+   - Shows this week, next week, savings, score, score change, and biggest upcoming payment
+
+9. Settings
+   - Financial settings
+   - Notification preferences
+   - Subscription restore / manage placeholder
+   - Theme and currency preferences
+
+10. Paywall
+   - Premium marketing focused on reducing waste from forgotten subscriptions
+   - Locks insights, health score, weekly reports, advanced notifications, price history, cancellation assistant, and calendar view
+
+Navigation Overview
+-------------------
+- Unauthenticated users enter AuthFlow:
+  - Splash -> Onboarding -> Auth
+- Authenticated users enter MainTabs:
+  - Dashboard
+  - Calendar
+  - Settings
+- Root stack also includes modal / overlay screens:
+  - AddPayment
+  - PaymentDetail
+  - WeeklyReport
+  - Paywall
+
+Database Schema Overview
+------------------------
+1. recurring_payments
+   Core recurring-payment table storing billing details, reminders, trial metadata, cancellation metadata, and current/previous amount state.
+
+2. user_settings
+   Stores per-user financial context and onboarding answers:
+   - monthly_income
+   - country
+   - currency
+   - estimated_subscriptions
+   - estimated_monthly_spend
+   - financial_goal
+   - onboarding_completed
+   - theme_preference
+
+3. notification_preferences
+   Stores per-user notification and reminder preferences:
+   - push_reminders_enabled
+   - email_reminders_enabled
+   - weekly_summary_enabled
+   - still_using_alerts_enabled
+   - default_reminder_timing
+
+4. price_history
+   Stores historical amount changes per recurring payment:
+   - recurring_payment_id
+   - previous_amount
+   - new_amount
+   - changed_at
+
+5. weekly_reports
+   Stores generated weekly financial snapshots:
+   - week_start
+   - due_this_week
+   - upcoming_next_week
+   - potential_savings_yearly
+   - new_subscriptions_added
+   - cancelled_subscriptions
+   - health_score
+   - health_score_change
+   - biggest_upcoming_payment_name
+   - biggest_upcoming_payment_amount
+
+6. insight_events
+   Stores recent generated insight snapshots for review / analytics style persistence.
+
+Security Model
+--------------
+- Supabase Row Level Security is enabled on user-owned tables
+- Policies restrict access to the authenticated user's own rows
+- recurring_payments, user_settings, notification_preferences, price_history, weekly_reports, and insight_events all use per-user access rules
+
+Included In PROJECT_CODE.txt
+----------------------------
+- Root source/config files (.ts, .tsx, .js, .json)
+- All relevant files under src/
+- All SQL schema/migration files under supabase/
+
+Excluded From PROJECT_CODE.txt
+------------------------------
+- node_modules
+- .expo
+- build/dist output folders
+- lock files
+- assets/images

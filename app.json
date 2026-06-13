@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Recurring Payments",
+    "slug": "recurring-payments",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "plugins": [
+      "expo-font",
+      "expo-asset",
+      "expo-notifications"
+    ]
+  }
+}
